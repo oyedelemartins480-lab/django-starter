@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  {% if user.is_authenticated %}
+    <h1>Hello, {{ user.first_name|default:user.email }}.</h1>
+    <p class="lead">You're logged in. Replace this page in <code>templates/home.html</code> and start building.</p>
+  {% else %}
+    <h1>The boring parts are done.</h1>
+    <p class="lead">Accounts, settings, static files and tests are ready. Your first feature goes here.</p>
+    <a class="btn" href="{% url 'signup' %}">Create account</a>
+  {% endif %}
+</section>
+{% endblock %}

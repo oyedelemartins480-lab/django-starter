@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1>{% block heading %}{% endblock %}</h1>
+  {% block intro %}{% endblock %}
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="field">
+        <label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+        {% if field.errors %}{{ field.errors }}{% elif field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+      </div>
+    {% endfor %}
+    <button class="btn">{% block action %}Save{% endblock %}</button>
+  </form>
+  {% block after %}{% endblock %}
+</div>
+{% endblock %}
